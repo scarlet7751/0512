@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>끝말잇기 게임</title>
+    <style>
+        body {
+            font-family: 'Pretendard', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 350px;
+        }
+        h1 { color: #333; }
+        #word-display {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #007bff;
+            margin: 20px 0;
+            min-height: 2.5rem;
+        }
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+        input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            outline: none;
+        }
+        input:focus { border-color: #007bff; }
+        button {
+            padding: 10px 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover { background: #0056b3; }
+        #message {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #ff4d4d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>끝말잇기</h1>
+    <div>제시어:</div>
+    <div id="word-display">기차</div>
+    
+    <div class="input-group">
+        <input type="text" id="input-word" placeholder="단어를 입력하세요" autofocus>
+        <button id="submit-btn">입력</button>
+    </div>
+    
+    <div id="message"></div>
+</div>
+
+<script>
+    const $wordDisplay = document.querySelector('#word-display');
+    const $input = document.querySelector('#input-word');
+    const $button = document.querySelector('#submit-btn');
+    const $message = document.querySelector('#message');
+
+    let currentWord = $wordDisplay.textContent; // 현재 단어
+
+    const onClickButton = () => {
+        const newWord = $input.value;
+
+        // 1. 세 글자 이상인지 확인 (선택 사항)
+        if (newWord.length < 2) {
+            $message.textContent = '두 글자 이상 입력해주세요!';
+            $input.value = '';
+            $input.focus();
+            return;
+        }
+
+        // 2. 끝말이 이어지는지 확인
+        // 이전 단어의 마지막 글자 === 입력 단어의 첫 글자
+        if (currentWord[currentWord.length - 1] === newWord[0]) {
+            currentWord = newWord;
+            $wordDisplay.textContent = currentWord;
+            $message.textContent = '딩동댕! ✅';
+            $message.style.color = '#28a745';
+        } else {
+            $message.textContent = '틀렸습니다! 다시 생각해보세요. ❌';
+            $message.style.color = '#ff4d4d';
+        }
+
+        $input.value = '';
+        $input.focus();
+    };
+
+    // 버튼 클릭 이벤트
+    $button.addEventListener('click', onClickButton);
+
+    // 엔터키 이벤트
+    $input.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') onClickButton();
+    });
+</script>
+
+</body>
+</html>
